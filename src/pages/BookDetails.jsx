@@ -183,12 +183,6 @@ export default function BookDetails() {
 
             <ImageSlider key={`${bookId}-${galleryTab}`} images={activeSlides} />
 
-            {sampleSlides.length === 0 && previewSlides.length === 0 && (
-              <p className="gallery-ready-note">
-                Showing official cover for <strong>{book.title}</strong>. Book-specific sample pages can be added anytime in <code>src/data.js</code>.
-              </p>
-            )}
-
             <div className="book-media-actions">
               {book.pdfPreview ? (
                 <a

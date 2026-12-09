@@ -97,23 +97,26 @@ footer{background:#122e62;color:#fff;padding:44px 0 19px}.footer-top{display:gri
 .brand-section-block.aavishkara .brand-section-tagline { color: var(--purple); }
 @media(max-width: 650px) { .brand-section-block { padding: 18px 14px; } .brand-section-title-group h2 { font-size: 22px; } }
 
-/* --- Learn & Play Compact Quick-Access Cards --- */
-.lp-discover-band { background: #f8fbff; padding: 42px 0; border-top: 1px solid #e7eff8; border-bottom: 1px solid #e7eff8; }
-.lp-discover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.lp-mini-card { display: flex; align-items: flex-start; gap: 15px; background: #fff; border-radius: 18px; padding: 20px; border: 1.5px solid #e5eff8; box-shadow: 0 6px 18px rgba(23, 58, 111, 0.05); transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; text-decoration: none; color: inherit; }
-.lp-mini-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(23, 58, 111, 0.11); border-color: var(--orange); }
-.lp-mini-card.purple:hover { border-color: var(--purple); }
-.lp-mini-card.blue:hover { border-color: #327ed3; }
-.lp-mini-icon { width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; background: #fff0eb; color: var(--orange); }
-.lp-mini-card.purple .lp-mini-icon { background: #f4ebff; color: var(--purple); }
-.lp-mini-card.blue .lp-mini-icon { background: #e8f6ff; color: #327ed3; }
-.lp-mini-body { min-width: 0; display: flex; flex-direction: column; }
-.lp-mini-body h3 { font-family: "Baloo 2", cursive; font-size: 20px; color: var(--ink); margin: 0 0 4px; line-height: 1.2; }
-.lp-mini-body p { font-size: 13.5px; color: #607a9e; font-weight: 600; line-height: 1.45; margin: 0 0 10px; }
-.lp-mini-link { font-size: 13px; font-weight: 800; color: var(--orange); display: inline-flex; align-items: center; gap: 5px; }
-.lp-mini-card.purple .lp-mini-link { color: var(--purple); }
-.lp-mini-card.blue .lp-mini-link { color: #327ed3; }
-@media(max-width: 900px) { .lp-discover-grid { grid-template-columns: 1fr; gap: 14px; } .lp-discover-band { padding: 32px 0; } }
+/* --- Learn & Play Compact Clickable Links in Top Hero --- */
+.lp-inline-links { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lp-inline-card { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 15px; padding: 12px 14px; border: 1.5px solid #f0e6cc; box-shadow: 0 5px 12px #5e42100e; text-decoration: none; color: var(--ink); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.lp-inline-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(20, 53, 111, 0.12); border-color: var(--orange); }
+.lp-inline-card.purple:hover { border-color: var(--purple); }
+.lp-inline-card.blue:hover { border-color: #2563eb; }
+.lp-inline-card.green:hover { border-color: #169644; }
+.lp-inline-icon { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: #fff0eb; color: var(--orange); }
+.lp-inline-card.purple .lp-inline-icon { background: #f4ebff; color: var(--purple); }
+.lp-inline-card.blue .lp-inline-icon { background: #e8f6ff; color: #2563eb; }
+.lp-inline-card.green .lp-inline-icon { background: #e5f7e3; color: #169644; }
+.lp-inline-text { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; }
+.lp-inline-text strong { font-size: 14px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+.lp-inline-text small { font-size: 11.5px; font-weight: 700; color: #607a9e; line-height: 1.3; margin-top: 2px; }
+.lp-inline-arrow { flex-shrink: 0; color: var(--orange); opacity: 0.75; transition: transform 0.2s; }
+.lp-inline-card.purple .lp-inline-arrow { color: var(--purple); }
+.lp-inline-card.blue .lp-inline-arrow { color: #2563eb; }
+.lp-inline-card.green .lp-inline-arrow { color: #169644; }
+.lp-inline-card:hover .lp-inline-arrow { transform: translateX(3px); opacity: 1; }
+@media(max-width: 540px) { .lp-inline-links { grid-template-columns: 1fr; } }
 
 /* --- Four Classes Color Identity (Playgroup=Pink, Beginner=Blue, Junior=Green, Senior=Orange) --- */
 .theme-playgroup { --class-color: #e12d66; --class-dark: #b01c4b; --class-soft: #fff1f5; --class-border: #ffc7d8; --class-pill: #ffe4ed; --class-text: #ad1447; }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap, Sparkles, Gamepad2, ArrowRight } from 'lucide-react';
+import { GraduationCap, Sparkles, Gamepad2, Play, ArrowRight } from 'lucide-react';
 import { CLASS_THEMES } from '../data';
 
 const CLASS_CARDS = [
@@ -57,51 +57,43 @@ export default function LearnAndPlay() {
             <p className="section-sub" style={{marginBottom: '15px'}}>At HolyKids, education is an interactive experience. Explore our digital resources, activities, and games that bring our books to life.</p>
             <a href="https://play.google.com/store/apps/details?id=school.theholykids.qr" target="_blank" rel="noreferrer" className="button primary" style={{marginBottom: '30px', display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#327ed3', boxShadow: '0 5px 0 #1b5394'}}>📱 Get the HolyKids Mobile App</a>
             
-            <div className="benefits">
-              <div className="benefit"><span className="bubble">📖</span>Learning Activities</div>
-              <div className="benefit"><span className="bubble">🧩</span>Educational Games</div>
-              <div className="benefit"><span className="bubble">▶</span>Learning Videos</div>
-              <div className="benefit"><span className="bubble">✏️</span>Printable Worksheets</div>
+            <div className="lp-inline-links" aria-label="Curriculum, training, and activity links">
+              <Link to="/what-we-do" className="lp-inline-card">
+                <span className="lp-inline-icon" aria-hidden="true"><GraduationCap size={18} /></span>
+                <span className="lp-inline-text">
+                  <strong>What We Do</strong>
+                  <small>Teacher training & kits</small>
+                </span>
+                <ArrowRight size={15} className="lp-inline-arrow" />
+              </Link>
+
+              <Link to="/how-it-works" className="lp-inline-card purple">
+                <span className="lp-inline-icon" aria-hidden="true"><Sparkles size={18} /></span>
+                <span className="lp-inline-text">
+                  <strong>How It Works</strong>
+                  <small>4-step academic model</small>
+                </span>
+                <ArrowRight size={15} className="lp-inline-arrow" />
+              </Link>
+
+              <a href="#activities" className="lp-inline-card blue">
+                <span className="lp-inline-icon" aria-hidden="true"><Gamepad2 size={18} /></span>
+                <span className="lp-inline-text">
+                  <strong>Fun Activities</strong>
+                  <small>Games, rhymes & worksheets</small>
+                </span>
+                <ArrowRight size={15} className="lp-inline-arrow" />
+              </a>
+
+              <Link to="/what-we-do#training-videos" className="lp-inline-card green">
+                <span className="lp-inline-icon" aria-hidden="true"><Play size={17} fill="currentColor" /></span>
+                <span className="lp-inline-text">
+                  <strong>Learning Videos</strong>
+                  <small>Watch training & demo videos</small>
+                </span>
+                <ArrowRight size={15} className="lp-inline-arrow" />
+              </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="lp-discover-band" aria-label="Curriculum and activities overview">
-        <div className="wrap">
-          <div className="lp-discover-grid">
-            <Link to="/what-we-do" className="lp-mini-card">
-              <div className="lp-mini-icon" aria-hidden="true">
-                <GraduationCap size={22} />
-              </div>
-              <div className="lp-mini-body">
-                <h3>What We Do</h3>
-                <p>Teacher training videos, classroom pedagogy workshops, and turnkey preschool kits.</p>
-                <span className="lp-mini-link">Watch Training Videos <ArrowRight size={14} /></span>
-              </div>
-            </Link>
-
-            <Link to="/how-it-works" className="lp-mini-card purple">
-              <div className="lp-mini-icon" aria-hidden="true">
-                <Sparkles size={22} />
-              </div>
-              <div className="lp-mini-body">
-                <h3>How It Works</h3>
-                <p>Our 4-step academic model uniting structured books, QR app videos, and school support.</p>
-                <span className="lp-mini-link">See How It Works <ArrowRight size={14} /></span>
-              </div>
-            </Link>
-
-            <a href="#activities" className="lp-mini-card blue">
-              <div className="lp-mini-icon" aria-hidden="true">
-                <Gamepad2 size={22} />
-              </div>
-              <div className="lp-mini-body">
-                <h3>Fun Activities</h3>
-                <p>Interactive games, learning videos, rhymes, and age-wise practice worksheets for kids.</p>
-                <span className="lp-mini-link">Explore Activities <ArrowRight size={14} /></span>
-              </div>
-            </a>
           </div>
         </div>
       </section>

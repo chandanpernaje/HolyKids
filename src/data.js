@@ -279,7 +279,33 @@ export const seriesData = {
               pdfPreview: '/beginner-english-sample.pdf',
               videos: []
             },
-            { id: 'b-maths-reader', title: 'Maths Reader Book', subject: 'Maths', type: 'Reader Book', shortDesc: 'Numbers and basic concepts.', coverImage: '/holykids-poster.png' },
+            {
+              id: 'b-maths-reader',
+              title: 'Maths Reader Book',
+              subject: 'Maths',
+              type: 'Reader Book',
+              shortDesc: 'Numbers and basic concepts.',
+              coverImage: '/holykids-poster.png',
+              videos: [
+                {
+                  id: 'b-maths-yt-1',
+                  title: 'Before, After, and Between Using Numbers (YouTube)',
+                  type: 'youtube',
+                  youtubeId: '3LoTdvAdujo',
+                  url: 'https://www.youtube.com/watch?v=3LoTdvAdujo&list=PLQhAn-m00PMQ&index=36',
+                  duration: 'YouTube',
+                  description: 'Beginner Math & Logic Reader lesson played directly inside the embedded YouTube player.'
+                },
+                {
+                  id: 'b-maths-mp4-1',
+                  title: 'Math & Logic Reader — Before, After & Between (Video Sample)',
+                  type: 'mp4',
+                  src: '/videos/beginner-maths-before-after-between.mp4',
+                  duration: 'HD Video',
+                  description: 'Direct video sample for Maths Reader Book.'
+                }
+              ]
+            },
             { id: 'b-evs-reader', title: 'EVS Reader Book', subject: 'EVS', type: 'Reader Book', shortDesc: 'Discover the world around us.', coverImage: '/holykids-poster.png' },
             {
               id: 'b-kannada-reader',

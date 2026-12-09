@@ -67,6 +67,8 @@ export default function BookDetails() {
           : allSlides;
 
   const bookVideos = book.videos || [];
+  const mp4SampleIndex = bookVideos.findIndex((v) => v.type === 'mp4');
+  const watchSamplesIndex = mp4SampleIndex !== -1 ? mp4SampleIndex : 0;
 
   const openVideoModal = (index = 0) => {
     setVideoInitialIndex(index);
@@ -210,7 +212,7 @@ export default function BookDetails() {
               <button
                 type="button"
                 className="button class-primary"
-                onClick={() => openVideoModal(0)}
+                onClick={() => openVideoModal(watchSamplesIndex)}
               >
                 <Play size={16} fill="currentColor" /> Watch Video Samples{bookVideos.length > 0 ? ` (${bookVideos.length})` : ''}
               </button>

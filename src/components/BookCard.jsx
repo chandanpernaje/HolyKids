@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 
 export default function BookCard({ book }) {
+  const themeClass = book.seriesId ? `class-themed-card theme-${book.seriesId}` : '';
   return (
-    <Link to={`/book/${book.id}`} className="book-card">
+    <Link to={`/book/${book.id}`} className={`book-card ${themeClass}`}>
       <img src={book.coverImage} alt={book.title} />
       <div className="book-card-content">
         <span className="type">

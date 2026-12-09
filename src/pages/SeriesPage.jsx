@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { seriesData } from '../data';
+import { Link, useLocation } from 'react-router-dom';
+import { CLASS_THEMES, seriesData } from '../data';
 import BookCard from '../components/BookCard';
 import { sendBookingEmail } from '../services/emailService';
+
+const CLASS_ORDER = ['playgroup', 'beginner', 'junior', 'senior'];
 
 export default function SeriesPage({ seriesId }) {
   const series = seriesData[seriesId];
@@ -32,7 +34,7 @@ export default function SeriesPage({ seriesId }) {
     city: '',
     district: '',
     address: '',
-    selectedSeries: series ? series.title : 'Beginner Series',
+    selectedSeries: series ? series.title : 'Play Group Series',
     selectedBrand: defaultFormBrand,
     quantity: 1,
     message: '',
@@ -124,13 +126,32 @@ ${formData.message}
   };
 
   return (
-    <main>
+    <main className={`class-themed theme-${seriesId}`}>
       <section className="series-hero">
         <div className="wrap">
+          <div className="class-tabs-row" aria-label="Switch educational class">
+            {CLASS_ORDER.map((cid) => {
+              const cTheme = CLASS_THEMES[cid];
+              const targetSeries = seriesData[cid];
+              const targetUrl = brandParam ? `${targetSeries.route}?brand=${brandParam}` : targetSeries.route;
+              return (
+                <Link
+                  key={cid}
+                  to={targetUrl}
+                  className={`class-tab-btn theme-${cid} ${seriesId === cid ? 'active' : ''}`}
+                >
+                  <span className="class-dot" aria-hidden="true" />
+                  {cTheme.label} ({cTheme.age})
+                </Link>
+              );
+            })}
+          </div>
+
+          <span className="class-hero-badge">{series.age}</span>
           <h1>{series.title}</h1>
           <p>{series.description}</p>
           <p style={{ fontSize: '16px', maxWidth: '700px', margin: '0 auto 22px', color: '#607a9e', lineHeight: '1.6' }}>{series.paragraph}</p>
-          <a href="#enquiry" className="button primary">Buy {series.title}</a>
+          <a href="#enquiry" className="button class-primary">Buy {series.title}</a>
 
           <div className="dual-series-tabs" role="tablist" aria-label="Filter by curriculum brand">
             <button
@@ -170,7 +191,7 @@ ${formData.message}
                     <div className="brand-section-tagline">{brandSection.tagline}</div>
                   </div>
                 </div>
-                <span className="age" style={{ border: '1.5px solid #d5e4ed' }}>{series.age}</span>
+                <span className="age">{series.age}</span>
               </div>
 
               <div className="book-columns">
@@ -180,7 +201,7 @@ ${formData.message}
                     {brandSection.books.reader.map((book) => (
                       <BookCard
                         key={book.id}
-                        book={{ ...book, brandName: brandSection.brandName }}
+                        book={{ ...book, brandName: brandSection.brandName, seriesId }}
                       />
                     ))}
                   </div>
@@ -191,7 +212,7 @@ ${formData.message}
                     {brandSection.books.practice.map((book) => (
                       <BookCard
                         key={book.id}
-                        book={{ ...book, brandName: brandSection.brandName }}
+                        book={{ ...book, brandName: brandSection.brandName, seriesId }}
                       />
                     ))}
                   </div>
@@ -216,7 +237,7 @@ ${formData.message}
                   Your enquiry has been submitted successfully.<br />Our team will contact you shortly with purchase details.
                 </p>
                 <p style={{ color: '#607a9e', fontSize: '14px', margin: '0 0 20px' }}>A confirmation email has also been sent to your inbox.</p>
-                <button type="button" onClick={() => setSubmitted(false)} className="button primary" style={{ fontSize: '14px', padding: '10px 24px' }}>
+                <button type="button" onClick={() => setSubmitted(false)} className="button class-primary" style={{ fontSize: '14px', padding: '10px 24px' }}>
                   Submit Another Enquiry
                 </button>
               </div>
@@ -292,7 +313,7 @@ ${formData.message}
                   <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Any special requests?"></textarea>
                 </div>
                 <div className="form-group full">
-                  <button type="submit" className="button primary submit-btn" disabled={sending}>
+                  <button type="submit" className="button class-primary submit-btn" disabled={sending}>
                     {sending ? 'Sending...' : 'Send Enquiry'}
                   </button>
                 </div>

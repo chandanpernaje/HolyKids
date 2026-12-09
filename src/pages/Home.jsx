@@ -5,11 +5,11 @@ import BookCard from '../components/BookCard';
 
 export default function Home() {
   const [selectedBrand, setSelectedBrand] = useState(null);
-  const [selectedLevel, setSelectedLevel] = useState('all');
+  const [selectedLevel, setSelectedLevel] = useState('playgroup');
 
   const handleSelectBrand = (brandId) => {
     setSelectedBrand(brandId);
-    setSelectedLevel('all');
+    setSelectedLevel('playgroup');
   };
 
   const activeBrandLevels = selectedBrand ? getBooksByBrand(selectedBrand) : [];
@@ -33,7 +33,7 @@ export default function Home() {
               <a
                 className="button ghost"
                 href="#series"
-                onClick={() => { setSelectedBrand(null); setSelectedLevel('all'); }}
+                onClick={() => { setSelectedBrand(null); setSelectedLevel('playgroup'); }}
               >
                 Explore Our Series <span>→</span>
               </a>
@@ -122,7 +122,7 @@ export default function Home() {
                   <button
                     type="button"
                     className="pill-btn"
-                    onClick={() => { setSelectedBrand(null); setSelectedLevel('all'); }}
+                    onClick={() => { setSelectedBrand(null); setSelectedLevel('playgroup'); }}
                   >
                     ← Back to Series
                   </button>
@@ -143,36 +143,50 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="level-filter-tabs">
-                <button
-                  type="button"
-                  className={`pill-btn ${isAavishkara ? 'purple' : ''} ${selectedLevel === 'all' ? 'active' : ''}`}
-                  onClick={() => setSelectedLevel('all')}
-                >
-                  All Levels
-                </button>
+              <div className="class-tabs-row" role="tablist" aria-label="Select class level">
                 {activeBrandLevels.map((lvl) => (
                   <button
                     key={lvl.id}
                     type="button"
-                    className={`pill-btn ${isAavishkara ? 'purple' : ''} ${selectedLevel === lvl.id ? 'active' : ''}`}
+                    role="tab"
+                    aria-selected={selectedLevel === lvl.id}
+                    className={`class-tab-btn theme-${lvl.id} ${selectedLevel === lvl.id ? 'active' : ''}`}
                     onClick={() => setSelectedLevel(lvl.id)}
                   >
+                    <span className="class-dot" aria-hidden="true" />
                     {lvl.title.replace(' Series', '')} ({lvl.age})
                   </button>
                 ))}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedLevel === 'all'}
+                  className={`pill-btn ${selectedLevel === 'all' ? 'active' : ''}`}
+                  onClick={() => setSelectedLevel('all')}
+                >
+                  All Classes
+                </button>
               </div>
 
               {filteredLevels.map((level) => (
-                <div key={level.id} className="brand-level-group">
+                <div key={level.id} className={`brand-level-group theme-${level.id}`}>
                   <div className="brand-level-header">
-                    <h3>
+                    <h3 style={{ color: 'var(--class-text)' }}>
                       {level.title}
-                      <span className="brand-level-pill">{level.age}</span>
+                      <span
+                        className="brand-level-pill"
+                        style={{
+                          background: 'var(--class-pill)',
+                          color: 'var(--class-text)',
+                          border: '1.5px solid var(--class-border)'
+                        }}
+                      >
+                        {level.age}
+                      </span>
                     </h3>
                     <Link
                       to={`${level.route}?brand=${selectedBrand}`}
-                      style={{ fontSize: '13.5px', fontWeight: '800', color: 'var(--orange)' }}
+                      style={{ fontSize: '13.5px', fontWeight: '800', color: 'var(--class-text)' }}
                     >
                       Open {level.title} Page →
                     </Link>
@@ -242,7 +256,7 @@ export default function Home() {
           <a
             className="button primary"
             href="#series"
-            onClick={() => { setSelectedBrand(null); setSelectedLevel('all'); }}
+            onClick={() => { setSelectedBrand(null); setSelectedLevel('playgroup'); }}
           >
             Find their perfect book →
           </a>

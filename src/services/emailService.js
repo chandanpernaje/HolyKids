@@ -96,7 +96,13 @@ export async function sendBookingEmail(data) {
     recaptchaToken: recaptchaToken || ''
   };
 
-  const endpoints = ['/api/send-email', '/api/contact'];
+  const customApiUrl = (import.meta.env.VITE_API_URL || '').trim();
+  const endpoints = [
+    ...(customApiUrl ? [customApiUrl] : []),
+    '/api/send-email',
+    '/api/contact',
+    '/api/send-email.php'
+  ];
   let lastError = null;
 
   for (const endpoint of endpoints) {
@@ -109,7 +115,8 @@ export async function sendBookingEmail(data) {
         body: JSON.stringify(payload)
       });
 
-      if (res.status === 404) {
+      const contentType = res.headers.get('content-type') || '';
+      if (res.status === 404 || res.status === 405 || !contentType.includes('application/json')) {
         continue;
       }
 
@@ -118,7 +125,7 @@ export async function sendBookingEmail(data) {
       if (res.ok && result?.success) {
         return {
           success: true,
-          provider: 'nodemailer',
+          provider: endpoint.endsWith('.php') ? 'cpanel-smtp' : 'nodemailer',
           message: result.message || 'Your inquiry has been delivered directly to Holy Kids Publication!'
         };
       }

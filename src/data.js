@@ -1,3 +1,94 @@
+export const CLASS_THEMES = {
+  playgroup: {
+    id: 'playgroup',
+    label: 'Play Group',
+    shortLabel: 'Playgroup',
+    age: 'PLAY GROUP',
+    colorName: 'Pink',
+    primary: '#e12d66',
+    dark: '#b01c4b',
+    softBg: '#fff1f5',
+    softBorder: '#ffc7d8',
+    pillBg: '#ffe4ed',
+    text: '#ad1447'
+  },
+  beginner: {
+    id: 'beginner',
+    label: 'Beginner',
+    shortLabel: 'Beginner',
+    age: 'PRE-KG',
+    colorName: 'Blue',
+    primary: '#2563eb',
+    dark: '#1647b5',
+    softBg: '#eef6ff',
+    softBorder: '#bfd9ff',
+    pillBg: '#dbeafe',
+    text: '#1d4ed8'
+  },
+  junior: {
+    id: 'junior',
+    label: 'Junior',
+    shortLabel: 'Junior',
+    age: 'LKG',
+    colorName: 'Green',
+    primary: '#169644',
+    dark: '#0f682f',
+    softBg: '#eefbf2',
+    softBorder: '#b7e7c8',
+    pillBg: '#dcfce7',
+    text: '#15803d'
+  },
+  senior: {
+    id: 'senior',
+    label: 'Senior',
+    shortLabel: 'Senior',
+    age: 'UKG',
+    colorName: 'Orange',
+    primary: '#ea580c',
+    dark: '#c2410c',
+    softBg: '#fff4ec',
+    softBorder: '#ffd0b5',
+    pillBg: '#ffedd5',
+    text: '#c2410c'
+  }
+};
+
+export const extractYouTubeId = (value) => {
+  if (!value || typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+  const match = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+};
+
+/**
+ * Normalizes every book's digital media structure:
+ * - coverImage: primary book cover image path
+ * - samplePages: array of actual sample page image paths for this specific book
+ * - previewImages: array of additional preview spread image paths for this specific book
+ * - pdfPreview: sample PDF path (null when not yet uploaded)
+ * - videos: array of { id, title, duration, type ('youtube'|'mp4'), youtubeId/url/src, description }
+ */
+function normalizeBookMedia(book) {
+  const samplePages = Array.isArray(book.samplePages)
+    ? book.samplePages
+    : Array.isArray(book.gallery)
+      ? book.gallery
+      : [];
+  const previewImages = Array.isArray(book.previewImages) ? book.previewImages : [];
+  const videos = Array.isArray(book.videos) ? book.videos : [];
+  return {
+    ...book,
+    samplePages,
+    previewImages,
+    gallery: samplePages,
+    pdfPreview: book.pdfPreview || null,
+    videos
+  };
+}
+
 export const facilitiesData = [
   {
     id: 'flash-cards',
@@ -128,7 +219,7 @@ export const seriesData = {
     paragraph: 'Designed for toddlers taking their very first classroom steps, building early sensory recognition, listening skills, pre-writing strokes, and playful curiosity.',
     age: 'PLAY GROUP',
     icon: '🎨',
-    theme: 'orange',
+    theme: 'pink',
     brands: {
       holykids: {
         brandId: 'holykids',
@@ -176,10 +267,32 @@ export const seriesData = {
         tagline: 'Gift your children - secure future with quality education.',
         books: {
           reader: [
-            { id: 'b-english-reader', title: 'Literacy & Phonics Book', subject: 'English', type: 'Reader Book', shortDesc: 'Learn A-Z and phonics.', coverImage: '/english-1.jpg', gallery: ['/english-1.jpg', '/english-2.jpg', '/english-3.jpg', '/english-4.jpg', '/english-6.jpg', '/english-5.jpg'], pdfPreview: '/beginner-english-sample.pdf' },
+            {
+              id: 'b-english-reader',
+              title: 'Literacy & Phonics Book',
+              subject: 'English',
+              type: 'Reader Book',
+              shortDesc: 'Learn A-Z and phonics.',
+              coverImage: '/english-1.jpg',
+              samplePages: ['/english-1.jpg', '/english-2.jpg', '/english-3.jpg', '/english-4.jpg', '/english-6.jpg', '/english-5.jpg'],
+              previewImages: [],
+              pdfPreview: '/beginner-english-sample.pdf',
+              videos: []
+            },
             { id: 'b-maths-reader', title: 'Maths Reader Book', subject: 'Maths', type: 'Reader Book', shortDesc: 'Numbers and basic concepts.', coverImage: '/holykids-poster.png' },
             { id: 'b-evs-reader', title: 'EVS Reader Book', subject: 'EVS', type: 'Reader Book', shortDesc: 'Discover the world around us.', coverImage: '/holykids-poster.png' },
-            { id: 'b-kannada-reader', title: 'Kali Nali (Kannada - Optional)', subject: 'Kannada', type: 'Reader & Practice Book', shortDesc: 'Learn and play with Kannada alphabets.', coverImage: '/beginner-6.jpg', gallery: ['/beginner-6.jpg', '/beginner-1.jpg', '/beginner-2.jpg', '/beginner-3.jpg', '/beginner-4.jpg', '/beginner-5.jpg'], pdfPreview: '/beginner-kannada-sample.pdf' },
+            {
+              id: 'b-kannada-reader',
+              title: 'Kali Nali (Kannada - Optional)',
+              subject: 'Kannada',
+              type: 'Reader & Practice Book',
+              shortDesc: 'Learn and play with Kannada alphabets.',
+              coverImage: '/beginner-6.jpg',
+              samplePages: ['/beginner-6.jpg', '/beginner-1.jpg', '/beginner-2.jpg', '/beginner-3.jpg', '/beginner-4.jpg', '/beginner-5.jpg'],
+              previewImages: [],
+              pdfPreview: '/beginner-kannada-sample.pdf',
+              videos: []
+            },
             { id: 'b-hindi-reader', title: 'Hindi Akshar Reader (Optional)', subject: 'Hindi', type: 'Reader Book (Optional)', shortDesc: 'Optional beginner Hindi alphabet and picture reader.', coverImage: '/covers/hk-b-hindi-r.svg' }
           ],
           practice: [
@@ -249,7 +362,7 @@ export const seriesData = {
     paragraph: 'A focused learning journey that strengthens foundational skills, encourages independent thinking and prepares children with the confidence and curiosity they need for formal schooling.',
     age: 'UKG',
     icon: '✦',
-    theme: 'purple',
+    theme: 'orange',
     brands: {
       holykids: {
         brandId: 'holykids',
@@ -290,22 +403,26 @@ export const getBooksByBrand = (brandId) => {
     const series = seriesData[seriesKey];
     const brandSection = series.brands[brandId];
     if (!brandSection) continue;
-    const reader = brandSection.books.reader.map((book) => ({
-      ...book,
-      seriesId: seriesKey,
-      seriesName: series.title,
-      seriesRoute: series.route,
-      brandId: brandSection.brandId,
-      brandName: brandSection.brandName
-    }));
-    const practice = brandSection.books.practice.map((book) => ({
-      ...book,
-      seriesId: seriesKey,
-      seriesName: series.title,
-      seriesRoute: series.route,
-      brandId: brandSection.brandId,
-      brandName: brandSection.brandName
-    }));
+    const reader = brandSection.books.reader.map((book) =>
+      normalizeBookMedia({
+        ...book,
+        seriesId: seriesKey,
+        seriesName: series.title,
+        seriesRoute: series.route,
+        brandId: brandSection.brandId,
+        brandName: brandSection.brandName
+      })
+    );
+    const practice = brandSection.books.practice.map((book) =>
+      normalizeBookMedia({
+        ...book,
+        seriesId: seriesKey,
+        seriesName: series.title,
+        seriesRoute: series.route,
+        brandId: brandSection.brandId,
+        brandName: brandSection.brandName
+      })
+    );
     levels.push({
       id: series.id,
       route: series.route,
@@ -327,14 +444,14 @@ export const getBookById = (id) => {
       const allBooks = [...brandSection.books.reader, ...brandSection.books.practice];
       for (const book of allBooks) {
         if (book.id === id) {
-          return {
+          return normalizeBookMedia({
             ...book,
             seriesId: seriesKey,
             seriesName: series.title,
             seriesRoute: series.route,
             brandId: brandSection.brandId,
             brandName: brandSection.brandName
-          };
+          });
         }
       }
     }
@@ -364,14 +481,16 @@ export const searchBooks = (query) => {
         ].join(' ').toLowerCase();
 
         if (searchText.includes(q)) {
-          results.push({
-            ...book,
-            seriesId: seriesKey,
-            seriesName: series.title,
-            seriesRoute: series.route,
-            brandId: brandSection.brandId,
-            brandName: brandSection.brandName
-          });
+          results.push(
+            normalizeBookMedia({
+              ...book,
+              seriesId: seriesKey,
+              seriesName: series.title,
+              seriesRoute: series.route,
+              brandId: brandSection.brandId,
+              brandName: brandSection.brandName
+            })
+          );
         }
       }
     }

@@ -63,6 +63,26 @@ export const extractYouTubeId = (value) => {
   return match ? match[1] : null;
 };
 
+export const DEFAULT_DEMO_VIDEOS = [
+  {
+    id: 'demo-yt-1',
+    title: 'Before, After, and Between Using Numbers (YouTube)',
+    type: 'youtube',
+    youtubeId: '3LoTdvAdujo',
+    url: 'https://www.youtube.com/watch?v=3LoTdvAdujo&list=PLQhAn-m00PMQ&index=36',
+    duration: 'YouTube',
+    description: 'Interactive digital learning demonstration played directly inside the embedded YouTube player.'
+  },
+  {
+    id: 'demo-mp4-1',
+    title: 'Interactive Book Demo — Video Sample',
+    type: 'mp4',
+    src: '/videos/beginner-maths-before-after-between.mp4',
+    duration: 'HD Video',
+    description: 'Direct HD sample video played inside the page popup.'
+  }
+];
+
 /**
  * Normalizes every book's digital media structure:
  * - coverImage: primary book cover image path
@@ -78,7 +98,10 @@ function normalizeBookMedia(book) {
       ? book.gallery
       : [];
   const previewImages = Array.isArray(book.previewImages) ? book.previewImages : [];
-  const videos = Array.isArray(book.videos) ? book.videos : [];
+  const videos =
+    Array.isArray(book.videos) && book.videos.length > 0
+      ? book.videos
+      : DEFAULT_DEMO_VIDEOS;
   return {
     ...book,
     samplePages,
@@ -276,8 +299,7 @@ export const seriesData = {
               coverImage: '/english-1.jpg',
               samplePages: ['/english-1.jpg', '/english-2.jpg', '/english-3.jpg', '/english-4.jpg', '/english-6.jpg', '/english-5.jpg'],
               previewImages: [],
-              pdfPreview: '/beginner-english-sample.pdf',
-              videos: []
+              pdfPreview: '/beginner-english-sample.pdf'
             },
             {
               id: 'b-maths-reader',
@@ -316,8 +338,7 @@ export const seriesData = {
               coverImage: '/beginner-6.jpg',
               samplePages: ['/beginner-6.jpg', '/beginner-1.jpg', '/beginner-2.jpg', '/beginner-3.jpg', '/beginner-4.jpg', '/beginner-5.jpg'],
               previewImages: [],
-              pdfPreview: '/beginner-kannada-sample.pdf',
-              videos: []
+              pdfPreview: '/beginner-kannada-sample.pdf'
             },
             { id: 'b-hindi-reader', title: 'Hindi Akshar Reader (Optional)', subject: 'Hindi', type: 'Reader Book (Optional)', shortDesc: 'Optional beginner Hindi alphabet and picture reader.', coverImage: '/covers/hk-b-hindi-r.svg' }
           ],

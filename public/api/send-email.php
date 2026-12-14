@@ -172,9 +172,12 @@ function buildMimeMessage($fromName, $fromEmail, $toEmail, $replyTo, $subject, $
 }
 
 function sendViaSmtp($host, $port, $secure, $user, $pass, $fromName, $fromEmail, $messages) {
-    $target = ($secure ? 'ssl://' : 'tcp://') . $host . ':' . $port;
+    $resolvedIp = gethostbyname($host);
+    $connectHost = ($resolvedIp && filter_var($resolvedIp, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) ? $resolvedIp : $host;
+    $target = ($secure ? 'ssl://' : 'tcp://') . $connectHost . ':' . $port;
     $ctx = stream_context_create([
         'ssl' => [
+            'peer_name' => $host,
             'verify_peer' => false,
             'verify_peer_name' => false,
             'allow_self_signed' => true,
@@ -182,7 +185,7 @@ function sendViaSmtp($host, $port, $secure, $user, $pass, $fromName, $fromEmail,
     ]);
     $errno = 0;
     $errstr = '';
-    $sock = @stream_socket_client($target, $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
+    $sock = @stream_socket_client($target, $errno, $errstr, 10, STREAM_CLIENT_CONNECT, $ctx);
     if (!$sock) {
         throw new Exception("Could not connect to $target ($errno: $errstr)");
     }

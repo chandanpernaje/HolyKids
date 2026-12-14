@@ -22,7 +22,9 @@ export default function BookDetails() {
 
   const [formData, setFormData] = useState({ quantity: 1, name: '', email: '', phone: '', _hp: '' });
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedBookId, setSubmittedBookId] = useState(null);
+  const submitted = submittedBookId === bookId;
+  const setSubmitted = (val) => setSubmittedBookId(val ? bookId : null);
   const [sending, setSending] = useState(false);
 
   useEffect(() => {

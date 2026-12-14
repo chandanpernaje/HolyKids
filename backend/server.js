@@ -94,24 +94,29 @@ async function verifyRecaptcha(token) {
   }
 }
 
-const ipv4Lookup = (hostname, opts, cb) => {
-  dns.lookup(hostname, { ...opts, family: 4 }, cb);
-};
+async function resolveIpv4Host(hostname) {
+  try {
+    const result = await dns.promises.lookup(hostname, { family: 4 });
+    return result?.address || hostname;
+  } catch {
+    return hostname;
+  }
+}
 
-function getTransporter({ pooled = true } = {}) {
+async function getTransporter({ pooled = true } = {}) {
   const poolOptions = pooled
     ? { pool: true, maxConnections: 3, maxMessages: 100 }
     : {};
 
   if (process.env.SMTP_HOST) {
+    const smtpHost = process.env.SMTP_HOST;
+    const hostIp = await resolveIpv4Host(smtpHost);
     return {
       transporter: nodemailer.createTransport({
         ...poolOptions,
-        host: process.env.SMTP_HOST,
+        host: hostIp,
         port: Number(process.env.SMTP_PORT) || 587,
         secure: process.env.SMTP_SECURE === 'true' || Number(process.env.SMTP_PORT) === 465,
-        family: 4,
-        lookup: ipv4Lookup,
         connectionTimeout: 15000,
         greetingTimeout: 15000,
         socketTimeout: 20000,
@@ -119,21 +124,21 @@ function getTransporter({ pooled = true } = {}) {
           user: process.env.SMTP_USER,
           pass: process.env.SMTP_PASS,
         },
-        tls: { rejectUnauthorized: false }
+        tls: { servername: smtpHost, rejectUnauthorized: false }
       }),
       fromEmail: process.env.SMTP_FROM || process.env.SMTP_USER
     };
   }
 
   if (process.env.RESEND_API_KEY) {
+    const resendHost = 'smtp.resend.com';
+    const hostIp = await resolveIpv4Host(resendHost);
     return {
       transporter: nodemailer.createTransport({
         ...poolOptions,
-        host: 'smtp.resend.com',
+        host: hostIp,
         port: 465,
         secure: true,
-        family: 4,
-        lookup: ipv4Lookup,
         connectionTimeout: 15000,
         greetingTimeout: 15000,
         socketTimeout: 20000,
@@ -141,7 +146,7 @@ function getTransporter({ pooled = true } = {}) {
           user: 'resend',
           pass: process.env.RESEND_API_KEY,
         },
-        tls: { rejectUnauthorized: false }
+        tls: { servername: resendHost, rejectUnauthorized: false }
       }),
       fromEmail: process.env.RESEND_FROM || '"Admin" <onboarding@resend.dev>'
     };
@@ -151,14 +156,14 @@ function getTransporter({ pooled = true } = {}) {
   const gmailPass = process.env.GMAIL_APP_PASSWORD || process.env.EMAIL_PASS;
 
   if (gmailPass) {
+    const gmailHost = 'smtp.gmail.com';
+    const hostIp = await resolveIpv4Host(gmailHost);
     return {
       transporter: nodemailer.createTransport({
         ...poolOptions,
-        host: 'smtp.gmail.com',
+        host: hostIp,
         port: 465,
         secure: true,
-        family: 4,
-        lookup: ipv4Lookup,
         connectionTimeout: 15000,
         greetingTimeout: 15000,
         socketTimeout: 20000,
@@ -167,6 +172,7 @@ function getTransporter({ pooled = true } = {}) {
           pass: gmailPass,
         },
         tls: {
+          servername: gmailHost,
           rejectUnauthorized: false
         }
       }),
@@ -228,7 +234,7 @@ async function handleMailRequest(req, res) {
   const safeAdminEmail = escapeHtml(adminEmail);
   const cleanMessage = escapeHtml(message || 'No message provided').replace(/\r?\n/g, '<br/>');
 
-  const mailSetup = getTransporter({ pooled: true });
+  const mailSetup = await getTransporter({ pooled: true });
 
   if (!mailSetup) {
     return res.status(503).json({
@@ -339,7 +345,7 @@ async function handleMailRequest(req, res) {
       autoReplySent = true;
     } catch (autoReplyErr) {
       console.warn('Auto-reply first attempt failed, retrying on fresh connection:', autoReplyErr.message);
-      const retrySetup = getTransporter({ pooled: false });
+      const retrySetup = await getTransporter({ pooled: false });
       if (retrySetup) {
         try {
           await retrySetup.transporter.sendMail(autoReplyMail);

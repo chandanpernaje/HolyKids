@@ -83,6 +83,162 @@ export const DEFAULT_DEMO_VIDEOS = [
   }
 ];
 
+const BEGINNER_BOOK_VIDEOS = {
+  'b-english-reader': [
+    {
+      id: 'b-eng-vid-a',
+      title: 'Alphabet "A" — Literacy & Phonics Lesson',
+      type: 'mp4',
+      src: '/videos/beginner-english-alphabet-a.mp4',
+      duration: '2:24',
+      description: 'Official Beginner Literacy & Phonics Reader video lesson for letter A.'
+    },
+    {
+      id: 'b-eng-vid-d',
+      title: 'Alphabet "D" — Literacy & Phonics Lesson',
+      type: 'mp4',
+      src: '/videos/beginner-english-alphabet-d.mp4',
+      duration: '2:19',
+      description: 'Official Beginner Literacy & Phonics Reader video lesson for letter D.'
+    },
+    {
+      id: 'b-eng-vid-i',
+      title: 'Alphabet "I" — Literacy & Phonics Lesson',
+      type: 'mp4',
+      src: '/videos/beginner-english-alphabet-i.mp4',
+      duration: '2:28',
+      description: 'Official Beginner Literacy & Phonics Reader video lesson for letter I.'
+    }
+  ],
+  'b-maths-reader': [
+    {
+      id: 'b-maths-yt-1',
+      title: 'Before, After, and Between Using Numbers (YouTube)',
+      type: 'youtube',
+      youtubeId: '3LoTdvAdujo',
+      url: 'https://www.youtube.com/watch?v=3LoTdvAdujo&list=PLQhAn-m00PMQ&index=36',
+      duration: '3:21',
+      description: 'Beginner Math & Logic Reader lesson played directly inside the embedded YouTube player.'
+    },
+    {
+      id: 'b-maths-mp4-1',
+      title: 'Before, After, and Between Using Numbers',
+      type: 'mp4',
+      src: '/videos/beginner-maths-before-after-between.mp4',
+      duration: '3:21',
+      description: 'Official Beginner Math & Logic Reader video lesson on Before, After & Between.'
+    },
+    {
+      id: 'b-maths-mp4-2',
+      title: 'More and Less',
+      type: 'mp4',
+      src: '/videos/beginner-maths-more-or-less.mp4',
+      duration: '1:24',
+      description: 'Official Beginner Math & Logic Reader video lesson comparing more and less.'
+    },
+    {
+      id: 'b-maths-mp4-3',
+      title: 'Near and Far',
+      type: 'mp4',
+      src: '/videos/beginner-maths-near-and-far.mp4',
+      duration: '1:03',
+      description: 'Official Beginner Math & Logic Reader video lesson on near and far concepts.'
+    },
+    {
+      id: 'b-maths-mp4-4',
+      title: 'Basic Shapes — Square',
+      type: 'mp4',
+      src: '/videos/beginner-maths-square-shape.mp4',
+      duration: '1:22',
+      description: 'Official Beginner Math & Logic Reader video lesson on the Square shape.'
+    },
+    {
+      id: 'b-maths-mp4-5',
+      title: 'Matching the Shapes',
+      type: 'mp4',
+      src: '/videos/beginner-maths-matching-shapes.mp4',
+      duration: '1:00',
+      description: 'Official Beginner Math & Logic Reader shape matching demonstration.'
+    },
+    {
+      id: 'b-maths-mp4-6',
+      title: 'Introduction of Colour White',
+      type: 'mp4',
+      src: '/videos/beginner-maths-colour-white.mp4',
+      duration: '1:07',
+      description: 'Official Beginner Math & Logic Reader lesson introducing White colour.'
+    },
+    {
+      id: 'b-maths-mp4-7',
+      title: 'Days of the Week',
+      type: 'mp4',
+      src: '/videos/beginner-maths-days-of-the-week.mp4',
+      duration: '1:25',
+      description: 'Official Beginner Math & Logic Reader video lesson on Days of the Week.'
+    },
+    {
+      id: 'b-maths-mp4-8',
+      title: 'Let Us Meet Number 2',
+      type: 'mp4',
+      src: '/videos/beginner-maths-meet-number-2.mp4',
+      duration: '0:59',
+      description: 'Official Beginner Math & Logic Reader video lesson for Number 2.'
+    },
+    {
+      id: 'b-maths-mp4-9',
+      title: 'Let Us Meet Number 5',
+      type: 'mp4',
+      src: '/videos/beginner-maths-meet-number-5.mp4',
+      duration: '1:00',
+      description: 'Official Beginner Math & Logic Reader video lesson for Number 5.'
+    }
+  ],
+  'b-evs-reader': [
+    {
+      id: 'b-evs-vid-body',
+      title: 'Parts of the Body — Social Science & Health Lesson',
+      type: 'mp4',
+      src: '/videos/beginner-evs-parts-of-the-body.mp4',
+      duration: '2:16',
+      description: 'Official Beginner Social Science & Health Reader video lesson on body parts.'
+    },
+    {
+      id: 'b-evs-vid-plants',
+      title: 'Parts of Plants — Social Science & Health Lesson',
+      type: 'mp4',
+      src: '/videos/beginner-evs-parts-of-plants.mp4',
+      duration: '1:12',
+      description: 'Official Beginner Social Science & Health Reader video lesson on parts of plants.'
+    },
+    {
+      id: 'b-evs-vid-animals',
+      title: 'Domestic Animals — Social Science & Health Lesson',
+      type: 'mp4',
+      src: '/videos/beginner-evs-domestic-animals.mp4',
+      duration: '1:47',
+      description: 'Official Beginner Social Science & Health Reader video lesson on domestic animals.'
+    }
+  ]
+};
+
+function zipBookMedia(id, { hasIndex = false } = {}) {
+  const samplePages = [
+    ...(hasIndex ? [`/books/${id}/index.jpg`] : []),
+    `/books/${id}/sample-1.jpg`,
+    `/books/${id}/sample-2.jpg`,
+    `/books/${id}/sample-3.jpg`,
+    `/books/${id}/sample-4.jpg`
+  ];
+  const videos = BEGINNER_BOOK_VIDEOS[id];
+  return {
+    coverImage: `/books/${id}/cover.jpg`,
+    samplePages,
+    previewImages: [],
+    pdfPreview: `/pdfs/${id}-sample.pdf`,
+    ...(videos ? { videos } : {})
+  };
+}
+
 /**
  * Normalizes every book's digital media structure:
  * - coverImage: primary book cover image path
@@ -292,62 +448,78 @@ export const seriesData = {
           reader: [
             {
               id: 'b-english-reader',
-              title: 'Literacy & Phonics Book',
+              title: 'Literacy & Phonics Reader Book',
               subject: 'English',
               type: 'Reader Book',
-              shortDesc: 'Learn A-Z and phonics.',
-              coverImage: '/english-1.jpg',
-              samplePages: ['/english-1.jpg', '/english-2.jpg', '/english-3.jpg', '/english-4.jpg', '/english-6.jpg', '/english-5.jpg'],
-              previewImages: [],
-              pdfPreview: '/beginner-english-sample.pdf'
+              shortDesc: 'Basic strokes, A–Z phonics, rhymes and picture stories.',
+              ...zipBookMedia('b-english-reader', { hasIndex: true })
             },
             {
               id: 'b-maths-reader',
-              title: 'Maths Reader Book',
+              title: 'Math & Logic Reader Book',
               subject: 'Maths',
               type: 'Reader Book',
-              shortDesc: 'Numbers and basic concepts.',
-              coverImage: '/holykids-poster.png',
-              videos: [
-                {
-                  id: 'b-maths-yt-1',
-                  title: 'Before, After, and Between Using Numbers (YouTube)',
-                  type: 'youtube',
-                  youtubeId: '3LoTdvAdujo',
-                  url: 'https://www.youtube.com/watch?v=3LoTdvAdujo&list=PLQhAn-m00PMQ&index=36',
-                  duration: 'YouTube',
-                  description: 'Beginner Math & Logic Reader lesson played directly inside the embedded YouTube player.'
-                },
-                {
-                  id: 'b-maths-mp4-1',
-                  title: 'Math & Logic Reader — Before, After & Between (Video Sample)',
-                  type: 'mp4',
-                  src: '/videos/beginner-maths-before-after-between.mp4',
-                  duration: 'HD Video',
-                  description: 'Direct video sample for Maths Reader Book.'
-                }
-              ]
+              shortDesc: 'Colours, shapes, comparisons, days, months and numbers 1–30.',
+              ...zipBookMedia('b-maths-reader', { hasIndex: true })
             },
-            { id: 'b-evs-reader', title: 'EVS Reader Book', subject: 'EVS', type: 'Reader Book', shortDesc: 'Discover the world around us.', coverImage: '/holykids-poster.png' },
+            {
+              id: 'b-evs-reader',
+              title: 'Social Science & Health Reader Book',
+              subject: 'EVS',
+              type: 'Reader Book',
+              shortDesc: 'About me, good manners, body parts, plants, animals & transport.',
+              ...zipBookMedia('b-evs-reader', { hasIndex: true })
+            },
             {
               id: 'b-kannada-reader',
               title: 'Kali Nali (Kannada - Optional)',
               subject: 'Kannada',
               type: 'Reader & Practice Book',
-              shortDesc: 'Learn and play with Kannada alphabets.',
-              coverImage: '/beginner-6.jpg',
-              samplePages: ['/beginner-6.jpg', '/beginner-1.jpg', '/beginner-2.jpg', '/beginner-3.jpg', '/beginner-4.jpg', '/beginner-5.jpg'],
-              previewImages: [],
-              pdfPreview: '/beginner-kannada-sample.pdf'
+              shortDesc: 'Kannada swaragalu, vyanjanagalu, tracing, stories and rhymes.',
+              ...zipBookMedia('b-kannada-reader', { hasIndex: true })
             },
-            { id: 'b-hindi-reader', title: 'Hindi Akshar Reader (Optional)', subject: 'Hindi', type: 'Reader Book (Optional)', shortDesc: 'Optional beginner Hindi alphabet and picture reader.', coverImage: '/covers/hk-b-hindi-r.svg' }
+            {
+              id: 'b-hindi-reader',
+              title: 'Hindi Akshar Reader (Optional)',
+              subject: 'Hindi',
+              type: 'Reader Book (Optional)',
+              shortDesc: 'Optional beginner Hindi alphabet and picture reader.',
+              coverImage: '/covers/hk-b-hindi-r.svg'
+            }
           ],
           practice: [
-            { id: 'b-english-practice', title: 'English Practice Book', subject: 'English', type: 'Practice Book', shortDesc: 'Tracing and writing A-Z.', coverImage: '/holykids-poster.png' },
-            { id: 'b-maths-practice', title: 'Maths Practice Book', subject: 'Maths', type: 'Practice Book', shortDesc: 'Writing numbers 1-20.', coverImage: '/holykids-poster.png' },
-            { id: 'b-evs-practice', title: 'EVS Practice Book', subject: 'EVS', type: 'Practice Book', shortDesc: 'Coloring and matching.', coverImage: '/holykids-poster.png' },
-            { id: 'b-kannada-practice', title: 'Kannada Practice Book (Optional)', subject: 'Kannada', type: 'Practice Book', shortDesc: 'Practice Kannada letters.', coverImage: '/holykids-poster.png' },
-            { id: 'b-hindi-practice', title: 'Hindi Akshar Practice (Optional)', subject: 'Hindi', type: 'Practice Book (Optional)', shortDesc: 'Optional Hindi tracing and writing practice.', coverImage: '/covers/hk-b-hindi-p.svg' }
+            {
+              id: 'b-english-practice',
+              title: 'Literacy & Phonics Workbook',
+              subject: 'English',
+              type: 'Work Book',
+              shortDesc: 'Guided line strokes, letter tracing Aa–Zz, colouring and dot-to-dot.',
+              ...zipBookMedia('b-english-practice')
+            },
+            {
+              id: 'b-maths-practice',
+              title: 'Math & Logic Workbook',
+              subject: 'Maths',
+              type: 'Work Book',
+              shortDesc: 'Colouring shapes, big & small, counting objects and number tracing.',
+              ...zipBookMedia('b-maths-practice')
+            },
+            {
+              id: 'b-evs-practice',
+              title: 'Social Science & Health Workbook',
+              subject: 'EVS',
+              type: 'Work Book',
+              shortDesc: 'Ticking good habits, matching body parts, festivals and animals.',
+              ...zipBookMedia('b-evs-practice')
+            },
+            {
+              id: 'b-hindi-practice',
+              title: 'Hindi Akshar Practice (Optional)',
+              subject: 'Hindi',
+              type: 'Practice Book (Optional)',
+              shortDesc: 'Optional Hindi tracing and writing practice.',
+              coverImage: '/covers/hk-b-hindi-p.svg'
+            }
           ]
         }
       },
@@ -377,18 +549,104 @@ export const seriesData = {
         tagline: 'Gift your children - secure future with quality education.',
         books: {
           reader: [
-            { id: 'j-english-reader', title: 'English Reader Book', subject: 'English', type: 'Reader Book', shortDesc: 'Short words and sentences.', coverImage: '/holykids-poster.png' },
-            { id: 'j-maths-reader', title: 'Maths Reader Book', subject: 'Maths', type: 'Reader Book', shortDesc: 'Addition and subtraction.', coverImage: '/holykids-poster.png' },
-            { id: 'j-evs-reader', title: 'EVS Reader Book', subject: 'EVS', type: 'Reader Book', shortDesc: 'Plants, animals, and environment.', coverImage: '/holykids-poster.png' },
-            { id: 'j-kannada-reader', title: 'Kannada Reader Book (Optional)', subject: 'Kannada', type: 'Reader Book', shortDesc: 'Advanced Kannada alphabets.', coverImage: '/holykids-poster.png' },
-            { id: 'j-hindi-reader', title: 'Hindi Shabd Reader (Optional)', subject: 'Hindi', type: 'Reader Book (Optional)', shortDesc: 'Optional Junior Hindi words and phonics reader.', coverImage: '/covers/hk-j-hindi-r.svg' }
+            {
+              id: 'j-english-reader',
+              title: 'Literacy & Phonics Reader Book',
+              subject: 'English',
+              type: 'Reader Book',
+              shortDesc: 'Letters Aa–Zz, vowels, consonants, sight words, stories and rhymes.',
+              ...zipBookMedia('j-english-reader', { hasIndex: true })
+            },
+            {
+              id: 'j-maths-reader',
+              title: 'Math & Logic Reader Book',
+              subject: 'Maths',
+              type: 'Reader Book',
+              shortDesc: 'Colours, 2D shapes, comparisons, before/after/between & numbers 1–200.',
+              ...zipBookMedia('j-maths-reader', { hasIndex: true })
+            },
+            {
+              id: 'j-evs-reader',
+              title: 'Social Science & Health Reader Book',
+              subject: 'EVS',
+              type: 'Reader Book',
+              shortDesc: 'Myself, clean environment, plants, animals, festivals and Earth.',
+              ...zipBookMedia('j-evs-reader', { hasIndex: true })
+            },
+            {
+              id: 'j-kannada-reader',
+              title: 'Kannada Pathya Pustaka (Optional)',
+              subject: 'Kannada',
+              type: 'Reader Book (Optional)',
+              shortDesc: 'Kannada varnamala, two-letter words, nature topics, stories and rhymes.',
+              ...zipBookMedia('j-kannada-reader', { hasIndex: true })
+            },
+            {
+              id: 'j-hindi-reader',
+              title: 'Hindi Text Book (Optional)',
+              subject: 'Hindi',
+              type: 'Reader & Practice Book',
+              shortDesc: 'Hindi swar & vyanjan picture reading along with guided letter tracing.',
+              ...zipBookMedia('j-hindi-reader')
+            }
           ],
           practice: [
-            { id: 'j-english-practice', title: 'English Practice Book', subject: 'English', type: 'Practice Book', shortDesc: 'Writing sentences.', coverImage: '/holykids-poster.png' },
-            { id: 'j-maths-practice', title: 'Maths Practice Book', subject: 'Maths', type: 'Practice Book', shortDesc: 'Solving math problems.', coverImage: '/holykids-poster.png' },
-            { id: 'j-evs-practice', title: 'EVS Practice Book', subject: 'EVS', type: 'Practice Book', shortDesc: 'Activity sheets for EVS.', coverImage: '/holykids-poster.png' },
-            { id: 'j-kannada-practice', title: 'Kannada Practice Book (Optional)', subject: 'Kannada', type: 'Practice Book', shortDesc: 'Writing simple words.', coverImage: '/holykids-poster.png' },
-            { id: 'j-hindi-practice', title: 'Hindi Shabd Practice (Optional)', subject: 'Hindi', type: 'Practice Book (Optional)', shortDesc: 'Optional Junior Hindi word writing practice.', coverImage: '/covers/hk-j-hindi-p.svg' }
+            {
+              id: 'j-english-workbook',
+              title: 'Literacy & Phonics Workbook',
+              subject: 'English',
+              type: 'Work Book',
+              shortDesc: 'Strokes, capital/small matching, vowel checks and picture sentences.',
+              ...zipBookMedia('j-english-workbook')
+            },
+            {
+              id: 'j-english-practice',
+              title: 'Literacy & Phonics Practice Book',
+              subject: 'English',
+              type: 'Practice Book',
+              shortDesc: 'Four-line alphabet practice, beginning sounds and rhyming words.',
+              ...zipBookMedia('j-english-practice')
+            },
+            {
+              id: 'j-maths-workbook',
+              title: 'Math & Logic Workbook',
+              subject: 'Maths',
+              type: 'Work Book',
+              shortDesc: 'Shape activities, count & write, skip counting in 2s and number writing.',
+              ...zipBookMedia('j-maths-workbook')
+            },
+            {
+              id: 'j-maths-practice',
+              title: 'Math & Logic Practice Book',
+              subject: 'Maths',
+              type: 'Practice Book',
+              shortDesc: 'Number colouring, number names, backward counting and numerals 1–200.',
+              ...zipBookMedia('j-maths-practice')
+            },
+            {
+              id: 'j-evs-workbook',
+              title: 'Social Science & Health Workbook',
+              subject: 'EVS',
+              type: 'Work Book',
+              shortDesc: 'Family matching, animal foods, matching trees & fruits, and transport.',
+              ...zipBookMedia('j-evs-workbook')
+            },
+            {
+              id: 'j-evs-practice',
+              title: 'Social Science & Health Practice Book',
+              subject: 'EVS',
+              type: 'Practice Book',
+              shortDesc: 'Healthy food sorting, recycling match, vegetable mazes and word practice.',
+              ...zipBookMedia('j-evs-practice')
+            },
+            {
+              id: 'j-kannada-practice',
+              title: 'Kannada Abhyasa Pustaka (Optional)',
+              subject: 'Kannada',
+              type: 'Practice Book (Optional)',
+              shortDesc: 'Kannada strokes, alphabet writing practice and simple word exercises.',
+              ...zipBookMedia('j-kannada-practice')
+            }
           ]
         }
       },
@@ -418,18 +676,104 @@ export const seriesData = {
         tagline: 'Gift your children - secure future with quality education.',
         books: {
           reader: [
-            { id: 's-english-reader', title: 'English Reader Book', subject: 'English', type: 'Reader Book', shortDesc: 'Grammar and reading.', coverImage: '/holykids-poster.png' },
-            { id: 's-maths-reader', title: 'Maths Reader Book', subject: 'Maths', type: 'Reader Book', shortDesc: 'Advanced concepts.', coverImage: '/holykids-poster.png' },
-            { id: 's-evs-reader', title: 'EVS Reader Book', subject: 'EVS', type: 'Reader Book', shortDesc: 'Science and society.', coverImage: '/holykids-poster.png' },
-            { id: 's-kannada-reader', title: 'Kannada Reader Book (Optional)', subject: 'Kannada', type: 'Reader Book', shortDesc: 'Reading short stories.', coverImage: '/holykids-poster.png' },
-            { id: 's-hindi-reader', title: 'Hindi Pathmala Reader (Optional)', subject: 'Hindi', type: 'Reader Book (Optional)', shortDesc: 'Optional Senior Hindi reading and matra stories.', coverImage: '/covers/hk-s-hindi-r.svg' }
+            {
+              id: 's-english-reader',
+              title: 'Literacy & Phonics Reader Book',
+              subject: 'English',
+              type: 'Reader Book',
+              shortDesc: 'Phonic word families, blends, nouns, pronouns, verbs, stories & rhymes.',
+              ...zipBookMedia('s-english-reader', { hasIndex: true })
+            },
+            {
+              id: 's-maths-reader',
+              title: 'Math & Logic Reader Book',
+              subject: 'Maths',
+              type: 'Reader Book',
+              shortDesc: '3D shapes, skip counting, bundling 10s, increasing order, addition & tables.',
+              ...zipBookMedia('s-maths-reader', { hasIndex: true })
+            },
+            {
+              id: 's-evs-reader',
+              title: 'Social Science & Health Reader Book',
+              subject: 'EVS',
+              type: 'Reader Book',
+              shortDesc: 'Human body, animal homes, fruits, India map, transport & solar system.',
+              ...zipBookMedia('s-evs-reader', { hasIndex: true })
+            },
+            {
+              id: 's-kannada-reader',
+              title: 'Kannada Pathya Pustaka (Optional)',
+              subject: 'Kannada',
+              type: 'Reader Book (Optional)',
+              shortDesc: 'Kannada kagunita, ottakshara words, short stories, poems & numbers.',
+              ...zipBookMedia('s-kannada-reader', { hasIndex: true })
+            },
+            {
+              id: 's-hindi-reader',
+              title: 'Hindi Pathmala Reader (Optional)',
+              subject: 'Hindi',
+              type: 'Reader Book (Optional)',
+              shortDesc: 'Optional Senior Hindi reading and matra stories.',
+              coverImage: '/covers/hk-s-hindi-r.svg'
+            }
           ],
           practice: [
-            { id: 's-english-practice', title: 'English Practice Book', subject: 'English', type: 'Practice Book', shortDesc: 'Grammar exercises.', coverImage: '/holykids-poster.png' },
-            { id: 's-maths-practice', title: 'Maths Practice Book', subject: 'Maths', type: 'Practice Book', shortDesc: 'Math worksheets.', coverImage: '/holykids-poster.png' },
-            { id: 's-evs-practice', title: 'EVS Practice Book', subject: 'EVS', type: 'Practice Book', shortDesc: 'Science worksheets.', coverImage: '/holykids-poster.png' },
-            { id: 's-kannada-practice', title: 'Kannada Practice Book (Optional)', subject: 'Kannada', type: 'Practice Book', shortDesc: 'Writing essays and answers.', coverImage: '/holykids-poster.png' },
-            { id: 's-hindi-practice', title: 'Hindi Lekhan Practice (Optional)', subject: 'Hindi', type: 'Practice Book (Optional)', shortDesc: 'Optional Senior Hindi sentence writing practice.', coverImage: '/covers/hk-s-hindi-p.svg' }
+            {
+              id: 's-english-workbook',
+              title: 'Literacy & Phonics Workbook',
+              subject: 'English',
+              type: 'Work Book',
+              shortDesc: 'Alphabet recap, picture word writing, sound blends and sentence practice.',
+              ...zipBookMedia('s-english-workbook')
+            },
+            {
+              id: 's-english-practice',
+              title: 'Literacy & Phonics Practice Book',
+              subject: 'English',
+              type: 'Practice Book',
+              shortDesc: 'Sight words, pronouns (He/She/It), action verbs and opposite matching.',
+              ...zipBookMedia('s-english-practice')
+            },
+            {
+              id: 's-maths-practice',
+              title: 'Math & Logic Workbook',
+              subject: 'Maths',
+              type: 'Work Book',
+              shortDesc: 'Before/after/between, skip counting, > = < comparisons, money & subtraction.',
+              ...zipBookMedia('s-maths-practice')
+            },
+            {
+              id: 's-evs-workbook',
+              title: 'Social Science & Health Workbook',
+              subject: 'EVS',
+              type: 'Work Book',
+              shortDesc: 'About family, animal homes matching, fruits, transport & living things.',
+              ...zipBookMedia('s-evs-workbook')
+            },
+            {
+              id: 's-evs-practice',
+              title: 'Social Science & Health Practice Book',
+              subject: 'EVS',
+              type: 'Practice Book',
+              shortDesc: 'Safety habits, wild & domestic animals, transport, national symbols & weather.',
+              ...zipBookMedia('s-evs-practice')
+            },
+            {
+              id: 's-kannada-practice',
+              title: 'Kannada Abhyasa Pustaka (Optional)',
+              subject: 'Kannada',
+              type: 'Practice Book (Optional)',
+              shortDesc: 'Kannada varnamala, kagunita, word writing and picture fill-in exercises.',
+              ...zipBookMedia('s-kannada-practice')
+            },
+            {
+              id: 's-hindi-practice',
+              title: 'Hindi Lekhan Practice (Optional)',
+              subject: 'Hindi',
+              type: 'Practice Book (Optional)',
+              shortDesc: 'Optional Senior Hindi sentence writing practice.',
+              coverImage: '/covers/hk-s-hindi-p.svg'
+            }
           ]
         }
       },

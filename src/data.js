@@ -72,14 +72,6 @@ export const DEFAULT_DEMO_VIDEOS = [
     url: 'https://www.youtube.com/watch?v=3LoTdvAdujo&list=PLQhAn-m00PMQ&index=36',
     duration: 'YouTube',
     description: 'Interactive digital learning demonstration played directly inside the embedded YouTube player.'
-  },
-  {
-    id: 'demo-mp4-1',
-    title: 'Interactive Book Demo — Video Sample',
-    type: 'mp4',
-    src: '/videos/beginner-maths-before-after-between.mp4',
-    duration: 'HD Video',
-    description: 'Direct HD sample video played inside the page popup.'
   }
 ];
 
@@ -119,14 +111,6 @@ const BEGINNER_BOOK_VIDEOS = {
       url: 'https://www.youtube.com/watch?v=3LoTdvAdujo&list=PLQhAn-m00PMQ&index=36',
       duration: '3:21',
       description: 'Beginner Math & Logic Reader lesson played directly inside the embedded YouTube player.'
-    },
-    {
-      id: 'b-maths-mp4-1',
-      title: 'Before, After, and Between Using Numbers',
-      type: 'mp4',
-      src: '/videos/beginner-maths-before-after-between.mp4',
-      duration: '3:21',
-      description: 'Official Beginner Math & Logic Reader video lesson on Before, After & Between.'
     },
     {
       id: 'b-maths-mp4-2',

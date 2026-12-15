@@ -52,17 +52,17 @@ export default function Header() {
             <span className="brand-tagline">A joyful start to learning</span>
           </Link>
 
-          <div className="header-right-group">
-            <form className="search" onSubmit={handleSearchSubmit}>
-              <input
-                aria-label="Search"
-                placeholder="Search..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-              <button type="submit" aria-label="Search">⌕</button>
-            </form>
+          <form className="search header-desktop-search" onSubmit={handleSearchSubmit}>
+            <input
+              aria-label="Search"
+              placeholder="Search..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <button type="submit" aria-label="Search">⌕</button>
+          </form>
 
+          <div className="header-right-group">
             <Link to="/" aria-label="HolyKids home" className="brand-lockup brand-lockup-right">
               <img className="logo holykids-logo" src="/holykids-logo.png" alt="HolyKids" />
               <span className="brand-tagline">Gift your children - secure future with quality education.</span>

@@ -8,7 +8,7 @@ header{background:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 3px 20px 
 .brand-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex-shrink:0}
 .brand-lockup-right{align-items:flex-end;text-align:right}
 .logo{width:112px;height:78px;object-fit:contain;margin-top:0;flex-shrink:0}
-.aavishkara-logo{width:185px;height:56px;object-fit:contain}
+.aavishkara-logo{width:auto;height:74px;max-width:110px;object-fit:contain}
 .holykids-logo{width:90px;height:60px;object-fit:contain}
 .brand-tagline{font-size:11.5px;font-weight:800;color:var(--purple);line-height:1.25;max-width:255px}
 .brand-lockup-right .brand-tagline{color:var(--orange);max-width:265px}
@@ -25,7 +25,7 @@ header{background:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 3px 20px 
   .header-brand-row { gap: 12px; }
   .links { gap: 14px; font-size: 13.5px; }
   .search { max-width: 175px; }
-  .aavishkara-logo { width: 150px; height: 48px; }
+  .aavishkara-logo { width: auto; height: 62px; max-width: 96px; }
   .holykids-logo { width: 76px; height: 52px; }
   .brand-tagline { font-size: 10.5px; max-width: 210px; }
 }
@@ -36,15 +36,15 @@ header{background:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 3px 20px 
 .why{background:#fff5d9;padding:66px 0}.why-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:60px}.book-window{position:relative;min-height:315px;background:#fff;border-radius:50% 50% 28px 28px;box-shadow:0 18px 30px #8b642822;overflow:hidden;display:flex;align-items:center;justify-content:center}.book-window img{width:100%;height:100%;object-fit:contain;transition:transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);cursor:pointer}.book-window img:hover{transform:scale(1.05) rotate(2deg)}.book-window img:active{transform:scale(0.95) rotate(-2deg);transition:transform 0.1s}.why-copy .section-label,.why-copy .section-title,.why-copy .section-sub{text-align:left}.why-copy .section-sub{margin-left:0}.benefits{display:grid;grid-template-columns:1fr 1fr;gap:15px}.benefit{display:flex;align-items:center;gap:12px;background:#fff;border-radius:15px;padding:14px;box-shadow:0 5px 12px #5e42100e;font-size:14px;font-weight:900}.bubble{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;font-size:19px;background:#e8f6ff}.benefit:nth-child(2) .bubble{background:#fff0d7}.benefit:nth-child(3) .bubble{background:#f4ebff}.benefit:nth-child(4) .bubble{background:#e5f7e3}
 .cta{padding:64px 0;background:linear-gradient(105deg,#703ca1,#293f93);color:#fff;overflow:hidden;position:relative}.cta:after{content:"✦  ✦  ✦";position:absolute;right:7%;bottom:-36px;font-size:120px;color:#ffffff19}.cta-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{font:800 43px/1.08 "Baloo 2";margin:0}.cta p{font-size:17px;font-weight:700;margin:8px 0 0;color:#e6e8ff}.cta .button{box-shadow:0 5px 0 #a74317;white-space:nowrap}
 footer{background:#122e62;color:#fff;padding:44px 0 19px}.footer-top{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:30px}.footer-logo{width:125px;background:#fff;border-radius:12px;padding:3px}.footer-top p{color:#c6d7f3;line-height:1.5;font-size:14px;font-weight:600;max-width:270px}.footer-top h4{margin:8px 0 13px;font-size:15px}.footer-top a{display:block;color:#c6d7f3;font-size:13px;font-weight:600;margin:8px 0}.copyright{border-top:1px solid #ffffff21;margin-top:25px;padding-top:17px;color:#9eb5da;font-size:12px;text-align:center}
-@media(max-width:860px){.wrap{padding:0 16px}.header-brand-row{padding:10px 0;gap:10px}.aavishkara-logo{width:130px;height:42px}.holykids-logo{width:62px;height:44px}.brand-tagline{font-size:9.5px;max-width:150px}.brand-lockup-right .brand-tagline{display:none}.header-right-group{gap:10px}.header-right-group .search{display:none}.mobile-menu-btn{display:block}.header-nav-strip{border-top:none}.links{display:none;width:100%;flex-direction:column;align-items:center;gap:14px;font-size:16px;padding:10px 0 20px;border-top:1px solid #edf3f8}.links.open{display:flex}.mobile-search{display:flex;max-width:280px;width:100%;margin-top:4px}.hero{padding:30px 0}.hero-grid,.why-grid{grid-template-columns:1fr}.poster-card{max-width:570px;margin:auto}.strip-inner{grid-template-columns:1fr 1fr}.strip-item:nth-child(2){border:0}.series{grid-template-columns:1fr}.series-card{min-height:215px}.book-window{max-width:100%;width:100%;margin:auto;min-height:auto;aspect-ratio:4/3;border-radius:28px;display:flex;align-items:center;justify-content:center}.book-window img{width:100%;height:100%;object-fit:contain;position:relative;left:0;top:0}.why-grid{gap:32px}.why-copy .section-label,.why-copy .section-title,.why-copy .section-sub{text-align:center}.why-copy .section-sub{margin-left:auto}.footer-top{grid-template-columns:1fr 1fr}.cta-inner{display:block}.cta .button{margin-top:22px}.section{padding:48px 0}.section-title{font-size:37px}}
-@media(max-width:480px){.wrap{width:min(100% - 20px,1200px)}.notice{font-size:11px}.aavishkara-logo{width:112px;height:36px}.holykids-logo{width:52px;height:38px}.brand-tagline{font-size:9px;max-width:130px}.hero h1{font-size:42px}.benefits{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr}.strip-item{font-size:12px;padding:13px 6px}.strip-item span{font-size:16px}.section-title{font-size:32px}}
+@media(max-width:860px){.wrap{padding:0 16px}.header-brand-row{padding:10px 0;gap:10px}.aavishkara-logo{width:auto;height:50px;max-width:78px}.holykids-logo{width:62px;height:44px}.brand-tagline{font-size:9.5px;max-width:150px}.brand-lockup-right .brand-tagline{display:none}.header-right-group{gap:10px}.header-right-group .search{display:none}.mobile-menu-btn{display:block}.header-nav-strip{border-top:none}.links{display:none;width:100%;flex-direction:column;align-items:center;gap:14px;font-size:16px;padding:10px 0 20px;border-top:1px solid #edf3f8}.links.open{display:flex}.mobile-search{display:flex;max-width:280px;width:100%;margin-top:4px}.hero{padding:30px 0}.hero-grid,.why-grid{grid-template-columns:1fr}.poster-card{max-width:570px;margin:auto}.strip-inner{grid-template-columns:1fr 1fr}.strip-item:nth-child(2){border:0}.series{grid-template-columns:1fr}.series-card{min-height:215px}.book-window{max-width:100%;width:100%;margin:auto;min-height:auto;aspect-ratio:4/3;border-radius:28px;display:flex;align-items:center;justify-content:center}.book-window img{width:100%;height:100%;object-fit:contain;position:relative;left:0;top:0}.why-grid{gap:32px}.why-copy .section-label,.why-copy .section-title,.why-copy .section-sub{text-align:center}.why-copy .section-sub{margin-left:auto}.footer-top{grid-template-columns:1fr 1fr}.cta-inner{display:block}.cta .button{margin-top:22px}.section{padding:48px 0}.section-title{font-size:37px}}
+@media(max-width:480px){.wrap{width:min(100% - 20px,1200px)}.notice{font-size:11px}.aavishkara-logo{width:auto;height:44px;max-width:68px}.holykids-logo{width:52px;height:38px}.brand-tagline{font-size:9px;max-width:130px}.hero h1{font-size:42px}.benefits{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr}.strip-item{font-size:12px;padding:13px 6px}.strip-item span{font-size:16px}.section-title{font-size:32px}}
 
 /* --- Brand Series Selector on Home (#series) --- */
 .series-brands { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; max-width: 960px; margin: 0 auto; }
 .brand-choice-card { position: relative; overflow: hidden; background: #fff; border-radius: 24px; padding: 34px 28px; box-shadow: 0 14px 36px #173a6f14; border: 2px solid #e7eff8; text-align: center; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; display: flex; flex-direction: column; align-items: center; }
 .brand-choice-card:hover { transform: translateY(-5px); box-shadow: 0 20px 45px #173a6f20; border-color: var(--orange); }
 .brand-choice-card.aavishkara:hover { border-color: var(--purple); }
-.brand-choice-logo { height: 84px; max-width: 240px; object-fit: contain; margin-bottom: 16px; }
+.brand-choice-logo { height: 96px; max-width: 240px; object-fit: contain; margin-bottom: 16px; }
 .brand-choice-badge { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 11.5px; font-weight: 900; letter-spacing: 0.6px; margin-bottom: 12px; background: #fff0eb; color: var(--orange); }
 .brand-choice-card.aavishkara .brand-choice-badge { background: #f4ebff; color: var(--purple); }
 .brand-choice-card h3 { font-family: "Baloo 2", cursive; font-size: 28px; color: var(--ink); margin: 0 0 10px; line-height: 1.15; }
@@ -55,7 +55,7 @@ footer{background:#122e62;color:#fff;padding:44px 0 19px}.footer-top{display:gri
 .brand-series-panel { background: #fff; border-radius: 24px; padding: 30px; border: 1.5px solid #e7eff8; box-shadow: 0 14px 40px #173a6f0f; }
 .brand-panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 2px dashed #e7eff8; padding-bottom: 18px; margin-bottom: 22px; }
 .brand-panel-title-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.brand-panel-logo { height: 52px; max-width: 170px; object-fit: contain; }
+.brand-panel-logo { height: 64px; max-width: 170px; object-fit: contain; }
 .brand-panel-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .pill-btn { border: 1.5px solid #d5e4ed; background: #f8fbff; color: var(--ink); border-radius: 22px; padding: 8px 16px; font-family: Nunito, sans-serif; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
 .pill-btn:hover, .pill-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
@@ -91,7 +91,7 @@ footer{background:#122e62;color:#fff;padding:44px 0 19px}.footer-top{display:gri
 .brand-section-block:last-child { margin-bottom: 0; }
 .brand-section-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid #f0f5fa; padding-bottom: 16px; margin-bottom: 10px; }
 .brand-section-title-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.brand-section-title-group img { height: 50px; max-width: 165px; object-fit: contain; }
+.brand-section-title-group img { height: 62px; max-width: 165px; object-fit: contain; }
 .brand-section-title-group h2 { font-family: "Baloo 2", cursive; font-size: 28px; color: var(--ink); margin: 0; line-height: 1.15; }
 .brand-section-tagline { font-size: 13px; font-weight: 800; color: var(--orange); margin-top: 2px; }
 .brand-section-block.aavishkara .brand-section-tagline { color: var(--purple); }
